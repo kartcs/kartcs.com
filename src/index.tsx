@@ -298,7 +298,7 @@ function About() {
         <Shell title="kart.cat > about" subtitle='hey its me its kart' adCount={adCt} adSplit={split}>
             <h1 className='text-(--kart-color) text-[22px] md:text-[30px] font-bold italic'>hello</h1>
             <p className='whitespace-break-spaces'>
-                {"hey hi hello its me kart/karter/kartcat/kartcs idk (18 and trapped in texas)\ni do stuff in unity, godot, roblox studio, blender, and pretty much anything but unreal sometimes"}
+                {"hey hi hello its me kart/karter/kartcat/kartcs idk (19 and trapped in texas)\ni do stuff in unity, godot, roblox studio, blender, and pretty much anything but unreal sometimes"}
             </p>
             <br/>
             <p>
@@ -398,6 +398,7 @@ function ProjectsUnfinished() {
                     <Link className='text-[16px] hover:cursor-pointer hover:underline text-[#0000FF]' to="/Projects/Scrapped#cargame2"><li>car game reborn</li></Link>
                     <Link className='text-[16px] hover:cursor-pointer hover:underline text-[#0000FF]' to="/Projects/Scrapped#tod2"><li>T.O.D.2</li></Link>
                     <Link className='text-[16px] hover:cursor-pointer hover:underline text-[#0000FF]' to="/Projects/Scrapped#pickslop"><li>pickslop</li></Link>
+                    <Link className='text-[16px] hover:cursor-pointer hover:underline text-[#0000FF]' to="/Projects/Scrapped#retroslop"><li>retroslop</li></Link>
                 </div>
 
                 <br/>
