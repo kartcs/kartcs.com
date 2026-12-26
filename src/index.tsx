@@ -31,6 +31,16 @@ export function useScrollToHash() {
   }, [hash]);
 }
 
+export function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 
 function Shell({ title, subtitle, adCount = 2, adSplit = 1, children }: sProps) {
     const adList = useMemo(() => Array.from({ length: adCount }, GetRandomAdInfo), [adCount]);
@@ -351,9 +361,97 @@ function Projects() {
                     <GamePreview thumb='/assets/images/games/site/source.png' destination='https://github.com/kartcs/kartcs.com' name="kart.cat" desc="the source of kart.cat (sometimes known as kartcs.com)" newtab={true}/>
                     <GamePreview thumb='/assets/images/games/heartattack/logo.png' destination='/Projects/HeartAttack' name="heart attack" desc="geometry dash mod that KILLS you... evil..." newtab={false}/>
                     <GamePreview thumb='/assets/images/games/tod2/size.png' destination='/Projects/Scrapped' name="scrapped" desc="compilation of 'tests' that probably wont see the light of day" newtab={false}/>
+                    <GamePreview thumb='/assets/images/games/site/flash.png' destination='/Projects/Photography' name="photography" desc="paste this into your browser: https://tenor.com/view/rain-world-rain-world-watcher-gif-15345038142849397779" newtab={false}/>
                 </div>
             </div>
         </Shell>
+    );
+}
+
+const photos = import.meta.glob('/public/assets/photos/*.JPG', {
+  eager: true,
+  import: 'default',
+});
+
+const photoDict: { [id: number]: { src: string; title: string } } = {};
+
+Object.entries(photos).forEach(([path, src], index) => {
+  const title = path.split('/').pop() || '';
+  photoDict[index] = {
+    src: src as string,
+    title,
+  };
+});
+
+const otherphotos = import.meta.glob('/public/assets/photos/others/*.JPG', {
+  eager: true,
+  import: 'default',
+});
+
+const otherPhotoDict: { [id: number]: { src: string; title: string } } = {};
+
+Object.entries(otherphotos).forEach(([path, src], index) => {
+  const title = path.split('/').pop() || '';
+  otherPhotoDict[index] = {
+    src: src as string,
+    title,
+  };
+});
+
+function Photo({ src, title }: { src: string; title: string }) {
+    return (
+        <div className='w-full h-full items-center justify-center flex flex-col gap-2'>
+            <img className='xl:h-[480px] xl:w-[720px] h-[240px] w-[320px]' src={src} alt={title} />
+            <div className='justify-center items-center flex p-4'>
+                {title}
+            </div>
+        </div>
+    );
+}
+
+function Photography() {
+    let navigate = useNavigate();
+    
+    return (
+        <div className='flex flex-col bg-black justify-center items-center text-white p-5'>
+            <a className='hover:cursor-pointer text-[24px] md:text-[36px] text-[#0000FF] p-25 underline' title='im done here' onClick={() => navigate(-1)}>go back</a>
+            <div className='flex w-full items-start justify-start gap-2'>
+                <h1 className='pt-10 text-white text-[22px] md:text-[24px] font-bold'>just like the site itself,</h1>
+            </div>
+            <div className='w-full h-fit bg-black grid grid-cols-1 md:grid-cols-2 gap-15 p-4 pt-30 pb-25'>
+            {Object.entries(photoDict).map(([key, value]) => (
+                <Photo key={key} src={value.src} title={value.title} />
+            ))}
+            </div>
+            <div className='flex w-full items-start justify-end gap-2'>
+                <h1 className='pt-10 text-white text-[22px] md:text-[24px] font-bold'>, would otherwise be offputting</h1>
+            </div>
+            <div className='flex w-full items-center justify-center gap-25 p-25'>
+                <a className='hover:cursor-pointer text-[24px] md:text-[36px] text-[#0000FF] pt-5 underline' title='im done here' onClick={() => navigate(-1)}>go back</a>
+                <a className='hover:cursor-pointer text-[24px] md:text-[36px] text-[#0000FF] pt-5 underline' title='why are you here' onClick={() => navigate('/Projects/OtherPhotography')}>the others</a>
+            </div>
+        </div>
+    );
+}
+
+function OtherPhotography() {
+    let navigate = useNavigate();
+    
+    return (
+        <div className='flex flex-col bg-black justify-center items-center text-white p-5'>
+            <a className='hover:cursor-pointer text-[24px] md:text-[36px] text-[#0000FF] p-25 underline' title='im done here' onClick={() => navigate(-1)}>go back</a>
+            <div className='flex w-full items-start justify-start gap-2'>
+                <h1 className='pt-10 text-white text-[22px] md:text-[24px] font-bold'>with a newer camera, it could be</h1>
+            </div>
+            <div className='w-full h-fit bg-black grid grid-cols-1 md:grid-cols-2 gap-15 p-4 pt-30 pb-25'>
+            {Object.entries(otherPhotoDict).map(([key, value]) => (
+                <Photo key={key} src={value.src} title={value.title} />
+            ))}
+            </div>
+            <div className='flex w-full items-center justify-center gap-25 p-25'>
+                <a className='hover:cursor-pointer text-[24px] md:text-[36px] text-[#0000FF] pt-5 underline' title='im done here' onClick={() => navigate(-1)}>go back</a>
+            </div>
+        </div>
     );
 }
 
@@ -645,6 +743,7 @@ function NotFound() {
 function App() {
     return (
         <HashRouter>
+            <ScrollToTop />
             <Routes>
                 {/* main */}
                 <Route path="/" element={<MainPage/>}/>
@@ -656,6 +755,8 @@ function App() {
                 {/* projects */}
                 <Route path="/Projects/HeartAttack" element={<ProjectsHeartAttack/>}/>
                 <Route path="Projects/Scrapped" element={<ProjectsUnfinished/>}/>
+                <Route path="Projects/Photography" element={<Photography/>}/>
+                <Route path="Projects/OtherPhotography" element={<OtherPhotography/>}/>
 
                 {/* other */}
                 <Route path="/itisi" element={<ItisI/>}/>
