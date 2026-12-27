@@ -368,7 +368,7 @@ function Projects() {
     );
 }
 
-const photos = import.meta.glob('/public/assets/photos/*.JPG', {
+const photos = import.meta.glob('/src/assets/photos/*.JPG', {
   eager: true,
   import: 'default',
 });
@@ -383,7 +383,7 @@ Object.entries(photos).forEach(([path, src], index) => {
   };
 });
 
-const otherphotos = import.meta.glob('/public/assets/photos/others/*.JPG', {
+const otherphotos = import.meta.glob('/src/assets/photos/others/*.JPG', {
   eager: true,
   import: 'default',
 });
