@@ -424,7 +424,7 @@ function Photography() {
             ))}
             </div>
             <div className='flex w-full items-start justify-end gap-2'>
-                <h1 className='pt-10 text-white text-[22px] md:text-[24px] font-bold'>, would otherwise be offputting</h1>
+                <h1 className='pt-10 text-white text-[22px] md:text-[24px] font-bold'>, would be otherwise offputting</h1>
             </div>
             <div className='flex w-full items-center justify-center gap-25 p-25'>
                 <a className='hover:cursor-pointer text-[24px] md:text-[36px] text-[#0000FF] pt-5 underline' title='im done here' onClick={() => navigate(-1)}>go back</a>
